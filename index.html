@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Auto Spa — Concierge Car Detailing</title>
+<meta name="description" content="Elite Auto Spa delivers museum-grade detailing for exceptional vehicles. Paint correction, ceramic coating, and concierge membership in Beverly Hills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --obsidian:#0D0C0A;
+  --card:#161410;
+  --raised:#1E1B16;
+  --border:rgba(201,168,76,0.18);
+  --border-soft:rgba(255,255,255,0.06);
+  --gold:#C9A84C;
+  --gold-deep:#8B6914;
+  --gold-pale:#E5D08A;
+  --gold-dim:rgba(201,168,76,0.12);
+  --parchment:#E8DFB8;
+  --muted:#9A8E7D;
+  --faint:#6B6459;
+  --white:#FFFFFF;
+  --max:1200px;
+  --gloss:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.07) 50%,transparent 70%);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:'Jost',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;margin:0;line-height:1.05;}
+p{margin:0;line-height:1.7;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;margin:0;padding:0;}
+button,input,select,textarea{font-family:'Jost',sans-serif;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+.gold{color:var(--gold);}
+.sec{padding:110px 0;}
+.rule{display:flex;align-items:center;gap:18px;margin-bottom:22px;}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--border);}
+.rule span{font-family:'Jost';font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+.eyebrow{font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);font-family:'Jost';font-weight:600;display:block;margin-bottom:18px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Jost';font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;transition:.3s ease;white-space:nowrap;padding:17px 36px;}
+.btn-gold{background:var(--gold);color:var(--obsidian);clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);}
+.btn-gold:hover{background:var(--gold-pale);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--border);clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);}
+.btn-outline:hover{background:var(--gold-dim);border-color:var(--gold);}
+
+/* HEADER */
+#header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;}
+#header.filled{background:rgba(13,12,10,0.92);backdrop-filter:blur(18px);border-color:var(--border);}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:76px;}
+.logo-wrap{display:flex;flex-direction:column;line-height:1;}
+.logo-main{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;letter-spacing:0.18em;color:var(--parchment);}
+.logo-main em{font-style:normal;color:var(--gold);}
+.logo-sub{font-size:0.6rem;letter-spacing:0.36em;text-transform:uppercase;color:var(--gold);margin-top:3px;font-weight:500;}
+.nav-links{display:flex;align-items:center;gap:38px;}
+.nav-links a{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:500;position:relative;transition:color .25s;}
+.nav-links a::after{content:"";position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s;}
+.nav-links a:hover{color:var(--parchment);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:24px;}
+.nav-tel{font-size:0.72rem;letter-spacing:0.1em;color:var(--muted);display:flex;align-items:center;gap:7px;transition:color .25s;}
+.nav-tel:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:1.5px;background:var(--parchment);display:block;transition:.3s;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:300px;z-index:1000;background:var(--card);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .4s ease;padding:80px 36px 36px;display:flex;flex-direction:column;gap:4px;}
+.drawer.open{transform:translateX(0);}
+.drawer a{padding:14px 0;border-bottom:1px solid var(--border-soft);font-size:0.88rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color .2s;}
+.drawer a:hover{color:var(--gold);}
+.drawer-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.4rem;line-height:1;}
+.drawer-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.7);opacity:0;pointer-events:none;transition:opacity .3s;}
+.drawer-overlay.open{opacity:1;pointer-events:auto;}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,rgba(201,168,76,0.06) 0%,transparent 55%),radial-gradient(ellipse at 15% 70%,rgba(201,168,76,0.04) 0%,transparent 45%),var(--obsidian);}
+.hero-grid-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-grid-lines::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 60% 40%,black 20%,transparent 75%);}
+.hero-gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,0.025) 50%,transparent 80%);background-size:200% 100%;animation:glossSweep 8s ease-in-out infinite;}
+@keyframes glossSweep{0%{background-position:200% 0;}40%{background-position:-20% 0;}100%{background-position:-20% 0;}}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:130px 32px 80px;max-width:var(--max);margin:0 auto;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);padding:8px 18px;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:30px;}
+.hero-badge::before{content:"";width:18px;height:1px;background:var(--gold);}
+.hero-h1{font-size:clamp(3rem,5.5vw,5.2rem);font-weight:300;letter-spacing:-0.01em;line-height:1.02;color:var(--parchment);}
+.hero-h1 strong{display:block;font-weight:300;font-style:italic;color:var(--gold);font-size:1.1em;}
+.hero-sub{margin-top:28px;color:var(--muted);font-size:1.02rem;max-width:440px;line-height:1.72;font-weight:300;}
+.hero-actions{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:60px;border:1px solid var(--border);}
+.hero-stat{padding:22px 20px;text-align:center;border-right:1px solid var(--border);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;color:var(--gold);line-height:1;}
+.hero-stat span{display:block;font-size:0.67rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);margin-top:6px;}
+.hero-vis{position:relative;display:flex;align-items:center;justify-content:center;}
+.car-frame{position:relative;width:100%;max-width:520px;}
+.car-svg-wrap{position:relative;overflow:hidden;border-radius:2px;}
+.car-glow{position:absolute;inset:-40px;background:radial-gradient(ellipse at 50% 60%,rgba(201,168,76,0.15),transparent 65%);pointer-events:none;animation:glowPulse 4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:0.6;}50%{opacity:1;}}
+.car-tag{position:absolute;bottom:-1px;right:-1px;background:var(--card);border:1px solid var(--border);padding:14px 20px;}
+.car-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);}
+.car-tag span{font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);}
+.vert-strip{position:absolute;left:-42px;top:0;bottom:0;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--faint);gap:20px;}
+.vert-strip::before,.vert-strip::after{content:"";width:1px;flex:1;background:var(--border);}
+
+/* SERVICES */
+.services-sec{background:var(--card);}
+.services-head{text-align:center;margin-bottom:64px;}
+.services-head h2{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:300;}
+.services-head p{color:var(--muted);margin-top:16px;max-width:520px;margin-left:auto;margin-right:auto;font-weight:300;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.svc-card{background:var(--card);padding:44px 36px;position:relative;overflow:hidden;transition:background .35s;}
+.svc-card::before{content:"";position:absolute;inset:0;background:var(--gloss);background-size:200% 100%;opacity:0;transition:opacity .4s,background-position .8s;}
+.svc-card:hover{background:var(--raised);}
+.svc-card:hover::before{opacity:1;background-position:-50% 0;}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(201,168,76,0.12);line-height:1;margin-bottom:28px;letter-spacing:-0.02em;}
+.svc-icon{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:22px;}
+.svc-card h3{font-size:1.42rem;font-weight:400;letter-spacing:0.02em;margin-bottom:14px;color:var(--parchment);}
+.svc-card p{color:var(--muted);font-size:0.9rem;font-weight:300;line-height:1.75;}
+.svc-card .svc-price{display:inline-block;margin-top:24px;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--border);padding-top:18px;width:100%;}
+
+/* GALLERY */
+.gallery-sec{background:var(--obsidian);}
+.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;}
+.gallery-head h2{font-size:clamp(2rem,3.8vw,3.1rem);font-weight:300;max-width:420px;}
+.gallery-head p{color:var(--muted);font-size:0.85rem;max-width:280px;text-align:right;font-weight:300;}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.ba-wrap{display:flex;flex-direction:column;gap:3px;}
+.ba-pair{position:relative;overflow:hidden;background:var(--card);}
+.ba-pair.tall{aspect-ratio:4/5;}
+.ba-pair.wide{aspect-ratio:16/7;}
+.ba-before,.ba-after{position:absolute;inset:0;transition:opacity .6s ease;}
+.ba-after{opacity:0;}
+.ba-pair:hover .ba-before{opacity:0;}
+.ba-pair:hover .ba-after{opacity:1;}
+.ba-label{position:absolute;z-index:3;padding:8px 14px;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;}
+.ba-label.before{bottom:14px;left:14px;background:rgba(13,12,10,0.75);color:var(--muted);}
+.ba-label.after{bottom:14px;right:14px;background:var(--gold);color:var(--obsidian);opacity:0;transition:opacity .6s;}
+.ba-pair:hover .ba-label.after{opacity:1;}
+.ba-pair:hover .ba-label.before{opacity:0;}
+.ba-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);pointer-events:none;white-space:nowrap;transition:opacity .4s;z-index:4;display:flex;align-items:center;gap:8px;}
+.ba-pair:hover .ba-hint{opacity:0;}
+
+/* PROCESS */
+.process-sec{background:var(--card);}
+.process-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.process-copy h2{font-size:clamp(2rem,3.5vw,3rem);font-weight:300;margin-bottom:18px;}
+.process-copy p{color:var(--muted);font-weight:300;line-height:1.75;}
+.process-step{display:flex;gap:28px;align-items:flex-start;padding:26px 0;border-bottom:1px solid var(--border-soft);transition:padding-left .3s;}
+.process-step:hover{padding-left:8px;}
+.step-n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold-deep);line-height:1;flex-shrink:0;width:32px;}
+.step-body strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--parchment);margin-bottom:6px;}
+.step-body p{font-size:0.88rem;color:var(--faint);font-weight:300;line-height:1.65;}
+
+/* MEMBERSHIP */
+.member-sec{background:var(--obsidian);position:relative;overflow:hidden;}
+.member-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.07),transparent 60%);pointer-events:none;}
+.member-head{text-align:center;margin-bottom:64px;position:relative;}
+.member-head h2{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:300;}
+.member-head p{color:var(--muted);margin-top:14px;max-width:480px;margin-left:auto;margin-right:auto;font-weight:300;}
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);position:relative;}
+.member-card{background:var(--card);padding:44px 36px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s;}
+.member-card.featured{background:var(--raised);transform:translateY(-12px);box-shadow:0 40px 80px rgba(0,0,0,0.5);}
+.member-card.featured::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.featured-crown{position:absolute;top:20px;right:20px;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:5px 10px;}
+.member-tier{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600;}
+.member-card h3{font-size:1.7rem;font-weight:400;margin-bottom:6px;}
+.member-price{margin:20px 0;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.member-price .amount{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);line-height:1;}
+.member-price .per{font-size:0.8rem;color:var(--faint);margin-left:4px;font-weight:300;}
+.member-feats{display:flex;flex-direction:column;gap:12px;flex-grow:1;margin-bottom:32px;}
+.member-feats li{display:flex;align-items:center;gap:12px;font-size:0.87rem;color:var(--muted);font-weight:300;}
+.feat-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.feat-dot.dim{background:var(--faint);}
+
+/* REVIEWS */
+.reviews-sec{background:var(--card);}
+.reviews-head{text-align:center;margin-bottom:60px;}
+.reviews-head h2{font-size:clamp(2rem,3.8vw,3.1rem);font-weight:300;}
+.reviews-head .rating-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;}
+.stars-gold{color:var(--gold);letter-spacing:3px;font-size:1.1rem;}
+.rating-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--parchment);}
+.rating-count{font-size:0.8rem;color:var(--faint);}
+.reviews-slider{overflow:hidden;}
+.reviews-track{display:flex;gap:24px;transition:transform .55s cubic-bezier(.77,0,.18,1);}
+.review-card{min-width:calc(33.333% - 16px);background:var(--raised);border:1px solid var(--border-soft);padding:36px 32px;flex-shrink:0;position:relative;}
+.review-card::before{content:"\201C";position:absolute;top:18px;right:24px;font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:rgba(201,168,76,0.12);line-height:1;pointer-events:none;}
+.review-stars{color:var(--gold);font-size:0.85rem;letter-spacing:2px;margin-bottom:16px;}
+.review-card p{font-size:0.92rem;color:var(--muted);line-height:1.75;font-weight:300;font-style:italic;}
+.reviewer{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--border-soft);}
+.reviewer-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:500;border:1px solid var(--border);color:var(--gold);flex-shrink:0;}
+.reviewer strong{display:block;font-size:0.88rem;color:var(--parchment);}
+.reviewer span{font-size:0.75rem;color:var(--faint);}
+.slider-dots{display:flex;justify-content:center;gap:10px;margin-top:40px;}
+.s-dot{width:6px;height:6px;border-radius:50%;background:var(--faint);cursor:pointer;transition:.3s;border:none;padding:0;}
+.s-dot.on{background:var(--gold);width:22px;border-radius:4px;}
+
+/* BOOKING */
+.booking-sec{background:var(--obsidian);}
+.booking-shell{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);}
+.booking-left{padding:64px 56px;background:linear-gradient(155deg,var(--raised),var(--card));border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;}
+.booking-left h2{font-size:clamp(2rem,3.2vw,2.8rem);font-weight:300;margin-bottom:16px;}
+.booking-left .sub{color:var(--muted);font-weight:300;line-height:1.72;}
+.booking-promise{margin-top:48px;padding-top:32px;border-top:1px solid var(--border);}
+.promise-item{display:flex;gap:14px;align-items:flex-start;margin-top:18px;}
+.promise-icon{width:32px;height:32px;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.promise-item strong{display:block;font-size:0.88rem;color:var(--parchment);margin-bottom:3px;}
+.promise-item span{font-size:0.8rem;color:var(--faint);font-weight:300;}
+.booking-right{padding:64px 56px;}
+.booking-right h3{font-size:1.3rem;font-weight:400;margin-bottom:36px;color:var(--gold);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);margin-bottom:9px;font-weight:600;}
+.field input,.field select,.field textarea{width:100%;background:var(--raised);border:1px solid var(--border-soft);color:var(--parchment);padding:13px 16px;font-size:0.9rem;font-weight:300;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint);}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.1);}
+.field select{cursor:pointer;}
+.field textarea{min-height:88px;resize:vertical;}
+.field select option{background:var(--card);}
+.svc-chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{padding:9px 18px;border:1px solid var(--border-soft);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);cursor:pointer;background:none;transition:.25s;font-family:'Jost';}
+.chip.on{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+.form-foot-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:16px;flex-wrap:wrap;}
+.form-note{font-size:0.72rem;color:var(--faint);}
+.book-success{display:none;text-align:center;padding:60px 20px;}
+.book-success.show{display:block;}
+.success-mark{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+.book-success h3{font-size:1.8rem;font-weight:400;color:var(--gold);margin-bottom:10px;}
+.book-success p{color:var(--muted);font-weight:300;}
+
+/* CONTACT */
+.contact-sec{background:var(--card);}
+.contact-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.contact-card{background:var(--card);padding:44px 36px;border-top:2px solid transparent;transition:border-color .3s;}
+.contact-card:hover{border-color:var(--gold);}
+.contact-card .cc-icon{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:22px;}
+.contact-card h4{font-size:1.1rem;font-weight:400;margin-bottom:10px;}
+.contact-card p,.contact-card a{font-size:0.88rem;color:var(--muted);font-weight:300;line-height:1.7;}
+.contact-card a:hover{color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--obsidian);border-top:1px solid var(--border);padding:64px 0 28px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid var(--border-soft);}
+.footer-logo p{margin-top:14px;font-size:0.85rem;color:var(--faint);line-height:1.72;font-weight:300;max-width:260px;}
+.footer-col h5{font-size:0.64rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-family:'Jost';font-weight:600;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col a{font-size:0.85rem;color:var(--faint);font-weight:300;transition:color .2s;}
+.footer-col a:hover{color:var(--parchment);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:0.75rem;color:var(--faint);flex-wrap:wrap;gap:12px;}
+.social-row{display:flex;gap:12px;}
+.social-row a{width:34px;height:34px;border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;color:var(--faint);transition:.25s;}
+.social-row a:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-left.in{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-right.in{opacity:1;transform:translateX(0);}
+
+/* BACK TO TOP */
+.btt{position:fixed;bottom:28px;right:28px;z-index:800;width:46px;height:46px;border:1px solid var(--border);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;}
+.btt.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.btt:hover{background:var(--raised);border-color:var(--gold);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:56px;padding-top:140px;}
+  .hero-vis{display:none;}
+  .hero-h1{font-size:clamp(2.8rem,7vw,4rem);}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  .member-grid{grid-template-columns:1fr;}
+  .member-card.featured{transform:none;}
+  .process-inner{grid-template-columns:1fr;}
+  .booking-shell{grid-template-columns:1fr;}
+  .booking-left{border-right:none;border-bottom:1px solid var(--border);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .contact-inner{grid-template-columns:1fr;}
+}
+@media(max-width:720px){
+  .wrap{padding:0 20px;}
+  .sec{padding:72px 0;}
+  .nav-links,.nav-tel,.nav-right .btn{display:none;}
+  .hamburger{display:flex;}
+  .ba-grid{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .review-card{min-width:100%;}
+  .gallery-head{flex-direction:column;align-items:flex-start;gap:14px;}
+  .gallery-head p{text-align:left;max-width:100%;}
+  .frow{grid-template-columns:1fr;}
+  .booking-left,.booking-right{padding:40px 28px;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+  .ba-wrap{display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-gloss,.car-glow{animation:none;}
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="#top" class="logo-wrap">
+      <span class="logo-main"><em>Elite</em> Auto Spa</span>
+      <span class="logo-sub">Concierge Detailing</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">Process</a>
+      <a href="#membership">Membership</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:+13105550100" class="nav-tel">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 4.13 12 19.79 19.79 0 0 1 3.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91A16 16 0 0 0 13 15.91l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (310) 555-0100
+      </a>
+      <a href="#booking" class="btn btn-gold">Reserve a Detail</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">&#215;</button>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#process">Process</a>
+  <a href="#membership">Membership</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#booking" class="btn btn-gold" style="margin-top:20px;justify-content:center;border-bottom:none;">Reserve a Detail</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-gloss"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge">Beverly Hills · Est. 2009</div>
+      <h1 class="hero-h1">Your vehicle<strong>deserves perfection.</strong></h1>
+      <p class="hero-sub">Museum-grade paint correction, ceramic protection, and concierge care reserved for the world's most exceptional automobiles.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-gold">Reserve Your Detail</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>15+</strong><span>Years of craft</span></div>
+        <div class="hero-stat"><strong>4,800+</strong><span>Vehicles detailed</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Satisfaction rate</span></div>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="car-frame">
+        <div class="vert-strip">Elite Auto Spa</div>
+        <div class="car-glow"></div>
+        <div class="car-svg-wrap">
+          <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;">
+            <defs>
+              <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#2A2520"/><stop offset="100%" stop-color="#0D0C0A"/></radialGradient>
+              <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="transparent"/><stop offset="40%" stop-color="rgba(201,168,76,0.08)"/><stop offset="60%" stop-color="rgba(255,255,255,0.12)"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+              <linearGradient id="windowGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1F2A35"/><stop offset="100%" stop-color="#0A0E12"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="260" cy="355" rx="200" ry="16" fill="rgba(0,0,0,0.55)"/>
+            <path d="M52 260 C40 258 38 242 42 228 L68 220 L90 180 C100 155 128 140 160 136 L210 130 L255 115 C278 108 305 106 332 112 L390 128 L430 148 C452 160 464 178 466 200 L476 228 C480 242 478 260 468 264 L52 260 Z" fill="url(#bodyGrad)"/>
+            <path d="M52 260 C40 258 38 242 42 228 L68 220 L90 180 C100 155 128 140 160 136 L210 130 L255 115 C278 108 305 106 332 112 L390 128 L430 148 C452 160 464 178 466 200 L476 228 C480 242 478 260 468 264 L52 260 Z" fill="url(#shineGrad)"/>
+            <path d="M160 136 L190 100 C200 86 218 78 238 76 L300 74 C322 74 344 84 358 100 L390 128" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+            <path d="M190 100 L238 78 L300 76 L356 100 L330 132 L220 132 Z" fill="url(#windowGrad)" opacity="0.9"/>
+            <path d="M190 100 L220 132 L218 134 L188 102 Z" fill="rgba(255,255,255,0.05)"/>
+            <path d="M165 136 L190 100 L220 132 L165 136 Z" fill="url(#windowGrad)" opacity="0.7"/>
+            <path d="M358 100 L390 128 L362 136 L358 100 Z" fill="url(#windowGrad)" opacity="0.7"/>
+            <path d="M145 142 L400 145" stroke="rgba(201,168,76,0.2)" stroke-width="0.8"/>
+            <path d="M80 224 L450 224" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"/>
+            <path d="M108 260 C108 236 122 218 142 218 C162 218 178 236 178 260" fill="#0D0C0A"/>
+            <circle cx="143" cy="270" r="42" fill="#111" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <circle cx="143" cy="270" r="30" fill="#0D0C0A" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+            <circle cx="143" cy="270" r="10" fill="#8B6914"/>
+            <line x1="143" y1="240" x2="143" y2="260" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="143" y1="280" x2="143" y2="300" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="113" y1="270" x2="133" y2="270" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="153" y1="270" x2="173" y2="270" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="122" y1="249" x2="136" y2="263" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="150" y1="277" x2="164" y2="291" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="164" y1="249" x2="150" y2="263" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="136" y1="277" x2="122" y2="291" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <path d="M336 260 C336 236 350 218 370 218 C390 218 406 236 406 260" fill="#0D0C0A"/>
+            <circle cx="371" cy="270" r="42" fill="#111" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <circle cx="371" cy="270" r="30" fill="#0D0C0A" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+            <circle cx="371" cy="270" r="10" fill="#8B6914"/>
+            <line x1="371" y1="240" x2="371" y2="260" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="371" y1="280" x2="371" y2="300" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="341" y1="270" x2="361" y2="270" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="381" y1="270" x2="401" y2="270" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="350" y1="249" x2="364" y2="263" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="378" y1="277" x2="392" y2="291" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="392" y1="249" x2="378" y2="263" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <line x1="364" y1="277" x2="350" y2="291" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+            <path d="M52 238 L72 228 L76 244 L52 250 Z" fill="rgba(201,168,76,0.6)" filter="url(#glow)"/>
+            <path d="M466 232 L480 238 L480 252 L466 248 Z" fill="rgba(180,40,40,0.7)"/>
+          </svg>
+        </div>
+        <div class="car-tag">
+          <strong>Ferrari 488 Spider</strong>
+          <span>Ceramic Pro · Paint Corrected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services-sec" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <span class="eyebrow">What we offer</span>
+      <div class="rule"><span>Our Services</span></div>
+      <h2>Craft that speaks<br><em style="font-style:italic;color:var(--gold);">through every panel</em></h2>
+      <p>Every service is hand-performed by a single certified technician — the same craftsman, start to finish.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">I</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Signature Detail</h3>
+        <p>A comprehensive exterior and interior restoration. Hand wash, clay bar, one-stage polish, interior vacuum and leather condition. The essential foundation.</p>
+        <span class="svc-price">From $450 · 6–8 hours</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">II</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>Paint Correction</h3>
+        <p>Multi-stage machine polishing eliminates swirl marks, light scratches, oxidation and water etching. Conducted under specialist lighting for zero compromise.</p>
+        <span class="svc-price">From $1,200 · 1–2 days</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">III</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Ceramic Coating</h3>
+        <p>Professional-grade SiO2 nanotechnology permanently bonds to your paintwork, delivering hydrophobic protection and mirror-like depth for years, not months.</p>
+        <span class="svc-price">From $2,400 · 2–3 days</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">IV</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Paint Protection Film</h3>
+        <p>Self-healing urethane film shields leading edges, full panels or the entire vehicle from stone chips, road debris and UV without altering the vehicle's lines.</p>
+        <span class="svc-price">From $3,200 · 3–5 days</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">V</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+        <h3>Interior Restoration</h3>
+        <p>Full leather cleaning, conditioning and colour restoration. Suede revitalisation, wood and carbon trim polishing, headliner and carpet deep clean.</p>
+        <span class="svc-price">From $680 · 1 day</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">VI</div>
+        <div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <h3>Concierge Collection</h3>
+        <p>We collect your vehicle, deliver it to our climate-controlled facility, perform your chosen services, and return it personally. Available across greater Los Angeles.</p>
+        <span class="svc-price">Complimentary with Platinum membership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <div>
+        <span class="eyebrow">The transformation</span>
+        <h2>Before &amp;<br><em style="color:var(--gold);font-style:italic;">after</em></h2>
+      </div>
+      <p>Hover any image to reveal the result. Every vehicle shown left our studio.</p>
+    </div>
+    <div class="ba-grid">
+      <div>
+        <div class="ba-pair tall reveal">
+          <div class="ba-before">
+            <svg viewBox="0 0 500 620" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2C2318"/><stop offset="100%" stop-color="#111008"/></linearGradient></defs>
+              <rect width="500" height="620" fill="url(#bg1)"/>
+              <ellipse cx="200" cy="280" rx="80" ry="3" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" transform="rotate(-15,200,280)"/>
+              <ellipse cx="320" cy="320" rx="60" ry="2" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" transform="rotate(20,320,320)"/>
+              <ellipse cx="150" cy="400" rx="70" ry="2" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" transform="rotate(-5,150,400)"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="13" fill="rgba(255,255,255,0.2)" letter-spacing="4">BEFORE · OXIDISED PAINTWORK</text>
+            </svg>
+          </div>
+          <div class="ba-after">
+            <svg viewBox="0 0 500 620" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="ag1" cx="35%" cy="35%" r="60%"><stop offset="0%" stop-color="#3A2E20"/><stop offset="55%" stop-color="#1A1510"/><stop offset="100%" stop-color="#0D0C0A"/></radialGradient></defs>
+              <rect width="500" height="620" fill="url(#ag1)"/>
+              <ellipse cx="160" cy="180" rx="120" ry="28" fill="rgba(201,168,76,0.06)" transform="rotate(-20,160,180)"/>
+              <ellipse cx="340" cy="420" rx="90" ry="20" fill="rgba(255,255,255,0.04)" transform="rotate(15,340,420)"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="13" fill="rgba(201,168,76,0.5)" letter-spacing="4">AFTER · CERAMIC COATED</text>
+            </svg>
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>Hover to reveal</div>
+        </div>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba-pair wide reveal">
+          <div class="ba-before">
+            <svg viewBox="0 0 500 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <rect width="500" height="200" fill="#1C1A14"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="11" fill="rgba(255,255,255,0.2)" letter-spacing="3">BEFORE · WATER SPOTS &amp; ETCHING</text>
+            </svg>
+          </div>
+          <div class="ba-after">
+            <svg viewBox="0 0 500 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="ag2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#252015"/><stop offset="100%" stop-color="#0F0E0B"/></radialGradient></defs>
+              <rect width="500" height="200" fill="url(#ag2)"/>
+              <ellipse cx="250" cy="90" rx="180" ry="30" fill="rgba(255,255,255,0.04)" transform="rotate(-8,250,90)"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="11" fill="rgba(201,168,76,0.5)" letter-spacing="3">AFTER · PAINT CORRECTED</text>
+            </svg>
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>Hover</div>
+        </div>
+        <div class="ba-pair wide reveal">
+          <div class="ba-before">
+            <svg viewBox="0 0 500 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <rect width="500" height="200" fill="#1A1310"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="11" fill="rgba(255,255,255,0.2)" letter-spacing="3">BEFORE · SWIRL MARKS &amp; SCRATCHES</text>
+            </svg>
+          </div>
+          <div class="ba-after">
+            <svg viewBox="0 0 500 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs><radialGradient id="ag3" cx="30%" cy="35%" r="65%"><stop offset="0%" stop-color="#2A2018"/><stop offset="100%" stop-color="#0D0B09"/></radialGradient></defs>
+              <rect width="500" height="200" fill="url(#ag3)"/>
+              <ellipse cx="140" cy="80" rx="100" ry="22" fill="rgba(201,168,76,0.05)" transform="rotate(-12,140,80)"/>
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Jost,sans-serif" font-size="11" fill="rgba(201,168,76,0.5)" letter-spacing="3">AFTER · FLAWLESS GLOSS</text>
+            </svg>
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>Hover</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec process-sec" id="process">
+  <div class="wrap">
+    <div class="process-inner">
+      <div class="process-copy reveal-left">
+        <span class="eyebrow">How it works</span>
+        <div class="rule"><span>The Process</span></div>
+        <h2>Obsessive care,<br><em style="color:var(--gold);font-style:italic;">from intake to return</em></h2>
+        <p style="margin-top:18px;color:var(--muted);font-weight:300;line-height:1.8;">No vehicle leaves our studio without passing our 47-point inspection. The process is the product — and it has not changed in fifteen years.</p>
+        <a href="#booking" class="btn btn-gold" style="margin-top:40px;">Schedule an Appointment</a>
+      </div>
+      <div class="reveal-right">
+        <div class="process-step">
+          <span class="step-n">1</span>
+          <div class="step-body"><strong>Assessment &amp; documentation</strong><p>We photograph every panel and log existing defects before a single hand touches the paint. Your vehicle's condition is on record.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="step-n">2</span>
+          <div class="step-body"><strong>Safe wash &amp; decontamination</strong><p>Two-bucket method, pH-neutral soap, iron fallout removal, and full clay bar treatment prepare a contamination-free surface.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="step-n">3</span>
+          <div class="step-body"><strong>Paint correction</strong><p>Under daylight-spectrum lighting we eliminate marring stage by stage, measuring paint depth before and after every pass.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="step-n">4</span>
+          <div class="step-body"><strong>Protection &amp; finishing</strong><p>Ceramic, PPF or sealant is applied in our controlled-humidity bay — no dust, no shortcuts, no cut in cure time.</p></div>
+        </div>
+        <div class="process-step" style="border-bottom:none;">
+          <span class="step-n">5</span>
+          <div class="step-body"><strong>Final inspection &amp; delivery</strong><p>Your technician walks you through the work before the keys are returned. Or we deliver directly to your door.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="sec member-sec" id="membership">
+  <div class="wrap">
+    <div class="member-head reveal">
+      <span class="eyebrow">Exclusive access</span>
+      <div class="rule"><span>Membership</span></div>
+      <h2>Unlimited care,<br><em style="color:var(--gold);font-style:italic;">one monthly investment</em></h2>
+      <p>Join a private roster of clients who trust us to maintain their collections year-round. Members receive priority scheduling, reserved bay time and exclusive rates.</p>
+    </div>
+    <div class="member-grid">
+      <div class="member-card reveal">
+        <span class="member-tier">Silver</span>
+        <h3>Essential</h3>
+        <div class="member-price"><span class="amount">$320</span><span class="per">/ month</span></div>
+        <ul class="member-feats">
+          <li><span class="feat-dot"></span>Monthly signature detail (1 vehicle)</li>
+          <li><span class="feat-dot"></span>Priority scheduling within 48 hrs</li>
+          <li><span class="feat-dot"></span>10% off all additional services</li>
+          <li><span class="feat-dot dim"></span><span style="color:var(--faint)">Concierge collection</span></li>
+          <li><span class="feat-dot dim"></span><span style="color:var(--faint)">Annual paint correction</span></li>
+          <li><span class="feat-dot dim"></span><span style="color:var(--faint)">Multi-vehicle fleet coverage</span></li>
+        </ul>
+        <a href="#booking" class="btn btn-outline">Choose Essential</a>
+      </div>
+      <div class="member-card featured reveal">
+        <span class="featured-crown">Most Chosen</span>
+        <span class="member-tier">Gold</span>
+        <h3>Prestige</h3>
+        <div class="member-price"><span class="amount">$720</span><span class="per">/ month</span></div>
+        <ul class="member-feats">
+          <li><span class="feat-dot"></span>Bi-monthly detail (up to 2 vehicles)</li>
+          <li><span class="feat-dot"></span>Priority scheduling within 24 hrs</li>
+          <li><span class="feat-dot"></span>20% off all additional services</li>
+          <li><span class="feat-dot"></span>Concierge collection &amp; return</li>
+          <li><span class="feat-dot"></span>Annual single-stage paint correction</li>
+          <li><span class="feat-dot dim"></span><span style="color:var(--faint)">Multi-vehicle fleet coverage</span></li>
+        </ul>
+        <a href="#booking" class="btn btn-gold">Choose Prestige</a>
+      </div>
+      <div class="member-card reveal">
+        <span class="member-tier">Platinum</span>
+        <h3>Collectors</h3>
+        <div class="member-price"><span class="amount">$1,800</span><span class="per">/ month</span></div>
+        <ul class="member-feats">
+          <li><span class="feat-dot"></span>Unlimited details (up to 6 vehicles)</li>
+          <li><span class="feat-dot"></span>Same-day scheduling</li>
+          <li><span class="feat-dot"></span>30% off all additional services</li>
+          <li><span class="feat-dot"></span>Dedicated concierge team</li>
+          <li><span class="feat-dot"></span>Annual full paint correction</li>
+          <li><span class="feat-dot"></span>Fleet &amp; collection coverage</li>
+        </ul>
+        <a href="#booking" class="btn btn-outline">Choose Collectors</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec reviews-sec" id="reviews">
+  <div class="wrap">
+    <div class="reviews-head reveal">
+      <span class="eyebrow">Client stories</span>
+      <div class="rule"><span>Reviews</span></div>
+      <h2>What our clients say</h2>
+      <div class="rating-row">
+        <span class="stars-gold">★★★★★</span>
+        <span class="rating-num">5.0</span>
+        <span class="rating-count">— 820 verified reviews</span>
+      </div>
+    </div>
+    <div class="reviews-slider reveal" id="reviewsSlider">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"The paint on my 488 looks better than the day it left Maranello. The team's attention to detail is genuinely unprecedented. I sent three friends before the week was out."</p>
+          <div class="reviewer"><div class="reviewer-av">JR</div><div><strong>James R.</strong><span>Ferrari 488 Spider</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"I've used detailers in London, Zürich and Dubai. Elite is the only studio that made me feel my 911 GT3 was being treated as something irreplaceable. Because it is."</p>
+          <div class="reviewer"><div class="reviewer-av">SW</div><div><strong>Sophia W.</strong><span>Porsche 911 GT3 RS</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"The Collectors membership covers my garage of seven. Having the same team on call, knowing my cars, has been transformative. Concierge collection is exactly that."</p>
+          <div class="reviewer"><div class="reviewer-av">DL</div><div><strong>Daniel L.</strong><span>Collectors Member</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"My Cullinan had water etching from a sprinkler system. After paint correction it genuinely looks like a new car. No one else in LA had the confidence to take it on."</p>
+          <div class="reviewer"><div class="reviewer-av">MK</div><div><strong>Miranda K.</strong><span>Rolls-Royce Cullinan</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"As a concours judge, I notice everything. Elite's ceramic work on my Aston is flawless — you can see the depth in the paint from fifteen feet away. Remarkable craft."</p>
+          <div class="reviewer"><div class="reviewer-av">RB</div><div><strong>Robert B.</strong><span>Aston Martin DBS</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec booking-sec" id="booking">
+  <div class="wrap">
+    <div class="booking-shell reveal">
+      <div class="booking-left">
+        <div>
+          <span class="eyebrow">Reserve your detail</span>
+          <h2>Begin the experience</h2>
+          <p class="sub" style="margin-top:14px;">Share a few details and our team will confirm your appointment within the hour. First-time clients receive a complimentary exterior condition assessment.</p>
+          <div class="booking-promise">
+            <div class="promise-item">
+              <div class="promise-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div><strong>Fully Insured</strong><span>Every vehicle in our care is insured for its full declared value.</span></div>
+            </div>
+            <div class="promise-item">
+              <div class="promise-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><strong>Satisfaction Commitment</strong><span>If it isn't perfect, we will make it perfect — at no additional charge.</span></div>
+            </div>
+            <div class="promise-item">
+              <div class="promise-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
+              <div><strong>Precise Scheduling</strong><span>We respect your time. A confirmed slot is a fixed slot.</span></div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.76rem;letter-spacing:0.08em;color:var(--faint);margin-top:36px;">Or call us directly:<br><a href="tel:+13105550100" style="color:var(--gold);font-size:1.1rem;font-family:'Cormorant Garamond',serif;">(310) 555-0100</a></p>
+      </div>
+      <div class="booking-right">
+        <h3>Appointment Request</h3>
+        <form id="bookForm">
+          <div class="frow">
+            <div class="field"><label>First name</label><input type="text" placeholder="Alexander" required></div>
+            <div class="field"><label>Last name</label><input type="text" placeholder="Sterling" required></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>Email</label><input type="email" placeholder="alex@email.com" required></div>
+            <div class="field"><label>Phone</label><input type="tel" placeholder="(310) 555-0000"></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>Vehicle make</label><input type="text" placeholder="Ferrari, Porsche, Rolls-Royce…"></div>
+            <div class="field"><label>Model &amp; year</label><input type="text" placeholder="488 Spider, 2022"></div>
+          </div>
+          <div class="field">
+            <label>Service</label>
+            <div class="svc-chips" id="svcChips">
+              <button type="button" class="chip on" data-v="Signature Detail">Signature Detail</button>
+              <button type="button" class="chip" data-v="Paint Correction">Paint Correction</button>
+              <button type="button" class="chip" data-v="Ceramic Coating">Ceramic Coating</button>
+              <button type="button" class="chip" data-v="PPF">PPF</button>
+              <button type="button" class="chip" data-v="Membership">Membership</button>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>Preferred date</label><input type="date" id="bookDate" required></div>
+            <div class="field"><label>Preferred time</label><select><option value="">Select</option><option>8:00 AM</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option></select></div>
+          </div>
+          <div class="field">
+            <label>Additional notes <span style="font-weight:300;text-transform:none;letter-spacing:0;color:var(--faint);">(optional)</span></label>
+            <textarea placeholder="Special considerations, access instructions, concierge collection required…"></textarea>
+          </div>
+          <div class="form-foot-row">
+            <span class="form-note">We respond within one hour during business hours.</span>
+            <button type="submit" class="btn btn-gold">Request Appointment</button>
+          </div>
+        </form>
+        <div class="book-success" id="bookSuccess">
+          <div class="success-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Request received</h3>
+          <p>Our team will contact you within the hour to confirm your appointment. We look forward to caring for your vehicle.</p>
+          <button class="btn btn-outline" style="margin-top:28px;" id="bookAgain">Make Another Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contact">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <span class="eyebrow">Find us</span>
+      <div class="rule"><span>Contact</span></div>
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem);font-weight:300;">We're here for your vehicle</h2>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-card reveal">
+        <div class="cc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Studio Location</h4>
+        <p>9820 Wilshire Blvd<br>Beverly Hills, CA 90212<br><br>Mon–Sat: 7:00 AM – 6:00 PM<br>Sunday: By appointment</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="cc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 4.13 12 19.79 19.79 0 0 1 3.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91A16 16 0 0 0 13 15.91l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h4>Call or Text</h4>
+        <a href="tel:+13105550100">(310) 555-0100</a>
+        <p style="margin-top:6px;">For immediate enquiries and collection scheduling.</p>
+        <a href="mailto:concierge@eliteautospa.com" style="display:block;margin-top:12px;">concierge@eliteautospa.com</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="cc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4>Hours &amp; Drop-off</h4>
+        <p>Complimentary valet parking available directly at the studio. We accept vehicles by appointment or as walk-ins during business hours.<br><br>Concierge collection available across greater Los Angeles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <div class="logo-wrap">
+          <span class="logo-main"><em>Elite</em> Auto Spa</span>
+          <span class="logo-sub">Concierge Detailing</span>
+        </div>
+        <p>Museum-grade care for exceptional automobiles. Beverly Hills, since 2009.</p>
+        <div class="social-row" style="margin-top:22px;">
+          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Signature Detail</a></li>
+          <li><a href="#services">Paint Correction</a></li>
+          <li><a href="#services">Ceramic Coating</a></li>
+          <li><a href="#services">Paint Protection Film</a></li>
+          <li><a href="#services">Interior Restoration</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Membership</h5>
+        <ul>
+          <li><a href="#membership">Silver Essential</a></li>
+          <li><a href="#membership">Gold Prestige</a></li>
+          <li><a href="#membership">Platinum Collectors</a></li>
+          <li><a href="#booking">Book a Detail</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:+13105550100">(310) 555-0100</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Elite Auto Spa. All rights reserved.</span>
+      <span>Privacy Policy &nbsp;·&nbsp; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<button class="btt" id="btt" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+"use strict";
+const header=document.getElementById('header');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',function(){
+  const y=window.scrollY;
+  header.classList.toggle('filled',y>20);
+  btt.classList.toggle('show',y>700);
+},{passive:true});
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const hamburger=document.getElementById('hamburger');
+const drawer=document.getElementById('drawer');
+const drawerOverlay=document.getElementById('drawerOverlay');
+const drawerClose=document.getElementById('drawerClose');
+function openDrawer(){drawer.classList.add('open');drawerOverlay.classList.add('open');}
+function closeDrawer(){drawer.classList.remove('open');drawerOverlay.classList.remove('open');}
+hamburger.addEventListener('click',openDrawer);
+drawerClose.addEventListener('click',closeDrawer);
+drawerOverlay.addEventListener('click',closeDrawer);
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
+
+document.querySelectorAll('#svcChips .chip').forEach(chip=>{
+  chip.addEventListener('click',function(){
+    document.querySelectorAll('#svcChips .chip').forEach(c=>c.classList.remove('on'));
+    chip.classList.add('on');
+  });
+});
+
+const bookForm=document.getElementById('bookForm');
+const bookSuccess=document.getElementById('bookSuccess');
+const bookAgain=document.getElementById('bookAgain');
+const bookDate=document.getElementById('bookDate');
+bookDate.min=new Date().toISOString().split('T')[0];
+bookForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  bookForm.style.display='none';
+  bookSuccess.classList.add('show');
+});
+bookAgain.addEventListener('click',function(){
+  bookSuccess.classList.remove('show');
+  bookForm.style.display='block';
+  bookForm.reset();
+  document.querySelectorAll('#svcChips .chip').forEach((c,i)=>c.classList.toggle('on',i===0));
+});
+
+const track=document.getElementById('reviewsTrack');
+const cards=Array.from(track.children);
+const dotsWrap=document.getElementById('sliderDots');
+let curr=0;
+let perV=window.innerWidth<=720?1:window.innerWidth<=1024?2:3;
+function totalP(){return Math.max(1,cards.length-perV+1);}
+function buildDots(){
+  dotsWrap.innerHTML='';
+  for(let i=0;i<totalP();i++){
+    const d=document.createElement('button');
+    d.className='s-dot'+(i===curr?' on':'');
+    d.setAttribute('aria-label','Slide '+(i+1));
+    d.addEventListener('click',()=>goTo(i));
+    dotsWrap.appendChild(d);
+  }
+}
+function goTo(n){
+  curr=Math.max(0,Math.min(totalP()-1,n));
+  const w=cards[0].getBoundingClientRect().width+24;
+  track.style.transform='translateX(-'+(curr*w)+'px)';
+  document.querySelectorAll('.s-dot').forEach((d,i)=>d.classList.toggle('on',i===curr));
+}
+let auto=setInterval(()=>goTo(curr+1>=totalP()?0:curr+1),6000);
+track.addEventListener('mouseenter',()=>clearInterval(auto));
+track.addEventListener('mouseleave',()=>{auto=setInterval(()=>goTo(curr+1>=totalP()?0:curr+1),6000);});
+window.addEventListener('resize',()=>{perV=window.innerWidth<=720?1:window.innerWidth<=1024?2:3;curr=0;buildDots();goTo(0);});
+buildDots();
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeDrawer));
+})();
+</script>
+</body>
+</html>
